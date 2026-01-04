@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Income Prediction</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+        }
+
+        .container {
+            width: 700px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 40% 60%;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input, select {
+            padding: 8px;
+            width: 100%;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #007bff;
+            color: white;
+            border: none;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-size: 18px;
+            text-align: center;
+            font-weight: bold;
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+    <h2>Income Prediction</h2>
+    <form method="post" onsubmit="return validateForm();">
+
+
+        <div class="form-row">
+            <label>Age</label>
+            <input type="number" name="age"
+       placeholder="Enter age (e.g. 35)"
+       min="18" max="90" required>
+
+        </div>
+
+        <div class="form-row">
+            <label>Workclass</label>
+            <select name="workclass" required>
+                <option value="Private">Private</option>
+                <option value="Self-emp-not-inc">Self-employed</option>
+                <option value="Government">Government</option>
+            </select>
+        </div>
+
+        <div class="form-row">
+            <label>Education</label>
+            <select name="education" required>
+                <option value="Bachelors">Bachelors</option>
+                <option value="HS-grad">High School</option>
+                <option value="Masters">Masters</option>
+            </select>
+        </div>
+
+        <div class="form-row">
+            <label>Marital Status</label>
+            <select name="marital_status" required>
+                <option value="Married-civ-spouse">Married</option>
+                <option value="Never-married">Never Married</option>
+                <option value="Divorced">Divorced</option>
+            </select>
+        </div>
+
+        <div class="form-row">
+            <label>Occupation</label>
+            <input type="text" name="occupation"
+                   placeholder="e.g. Exec-managerial, Sales, Tech-support" required>
+        </div>
+
+        <div class="form-row">
+            <label>Relationship</label>
+            <input type="text" name="relationship"
+                   placeholder="e.g. Husband, Wife, Not-in-family" required>
+        </div>
+
+        <div class="form-row">
+            <label>Race</label>
+            <input type="text" name="race"
+                   placeholder="e.g. White, Black, Asian-Pac-Islander" required>
+        </div>
+
+        <div class="form-row">
+            <label>Gender</label>
+            <select name="sex" required>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+            </select>
+        </div>
+
+        <div class="form-row">
+            <label>Capital Gain</label>
+            <input type="number" name="capital_gain"
+                   placeholder="e.g. 0 (leave 0 if none)" min="0" required>
+        </div>
+
+        <div class="form-row">
+            <label>Capital Loss</label>
+            <input type="number" name="capital_loss"
+                   placeholder="e.g. 0 (leave 0 if none)" required>
+        </div>
+
+        <div class="form-row">
+            <label>Hours per Week</label>
+            <input type="number" name="hours"
+                    placeholder="e.g. 40"
+                min="1" max="100" required>
+        </div>
+
+        <div class="form-row">
+            <label>Country</label>
+            <input type="text" name="country"
+                   placeholder="e.g. United-States, India" required>
+        </div>
+
+        <button type="submit">Predict Income</button>
+
+    </form>
+
+    {% if prediction %}
+        {% if "below 50K" in prediction %}
+            <div class="result" style="color: red;">
+                {{ prediction }}
+            </div>
+        {% elif "above 50K" in prediction %}
+            <div class="result" style="color: green;">
+                {{ prediction }}
+            </div>
+        {% else %}
+            <div class="result">
+                {{ prediction }}
+            </div>
+        {% endif %}
+    {% endif %}
+
+
+
+</div>
+<script>
+function validateForm() {
+    const age = document.querySelector('[name="age"]').value;
+    const hours = document.querySelector('[name="hours"]').value;
+    const gain = document.querySelector('[name="capital_gain"]').value;
+    const loss = document.querySelector('[name="capital_loss"]').value;
+
+    if (age < 18 || age > 90) {
+        alert("❌ Age must be between 18 and 90 years.");
+        return false;
+    }
+
+    if (hours < 1 || hours > 100) {
+        alert("❌ Hours per week must be between 1 and 100.");
+        return false;
+    }
+
+    if (gain < 0 || loss < 0) {
+        alert("❌ Capital Gain or Loss cannot be negative.");
+        return false;
+    }
+
+    return true;
+}
+</script>
+
+</body>
+</html>
